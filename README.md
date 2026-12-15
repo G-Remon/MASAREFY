@@ -11,6 +11,7 @@
 | `web/` | مطور الويب | React + TypeScript | ⏳ القادم |
 | `mobile/` | مطور الموبايل | Kotlin + Jetpack Compose | ⏳ القادم |
 | `docs/` | الكل | — | قرارات التصميم + عقد الـ API |
+| `brand/` | الكل | SVG + tokens.json | اللوجو والألوان والخطوط |
 
 ## التشغيل السريع (Docker)
 
