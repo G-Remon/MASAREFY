@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.Masarefy" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#F7F5EE</item>
+        <item name="android:navigationBarColor">#F7F5EE</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">#F7F5EE</item>
+    </style>
+</resources>

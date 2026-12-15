@@ -9,7 +9,7 @@
 | `backend/` | أعضاء الباك إند 1 و2 و3 | Node.js + TypeScript + Express + PostgreSQL | ✅ المرحلة 1–3 |
 | `analytics/` | محلل البيانات + عضو AI | Python + FastAPI + Pandas + scikit-learn | ✅ الحسابات + المصنّف |
 | `web/` | مطور الويب | React + TypeScript | ⏳ القادم |
-| `mobile/` | مطور الموبايل | Kotlin + Jetpack Compose | ⏳ القادم |
+| `mobile/` | مطور الموبايل | Kotlin + Jetpack Compose | ✅ التطبيق كامل + 38 اختبار |
 | `docs/` | الكل | — | قرارات التصميم + عقد الـ API |
 | `brand/` | الكل | SVG + tokens.json | اللوجو والألوان والخطوط |
 

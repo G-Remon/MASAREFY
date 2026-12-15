@@ -1,0 +1,3 @@
+-keepattributes *Annotation*, InnerClasses
+-keep,includedescriptorclasses class com.masarefy.app.**$$serializer { *; }
+-keepclassmembers class com.masarefy.app.** { *** Companion; }
