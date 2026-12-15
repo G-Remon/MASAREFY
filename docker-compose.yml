@@ -1,0 +1,36 @@
+# تشغيل النظام كله بأمر واحد:  docker compose up --build
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: masarefy
+      POSTGRES_PASSWORD: masarefy
+      POSTGRES_DB: masarefy
+    ports: ["5432:5432"]
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U masarefy"]
+      interval: 3s
+      retries: 20
+
+  analytics:
+    build: ./analytics
+    environment:
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-change-me-internal}
+    # لا نفتح منفذها للخارج: الباك إند فقط يكلمها داخل الشبكة
+
+  backend:
+    build: ./backend
+    depends_on:
+      db: { condition: service_healthy }
+      analytics: { condition: service_started }
+    environment:
+      DATABASE_URL: postgres://masarefy:masarefy@db:5432/masarefy
+      ANALYTICS_URL: http://analytics:8000
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-change-me-internal}
+      JWT_SECRET: ${JWT_SECRET:-dev-change-me-in-production}
+      PORT: 4000
+    ports: ["4000:4000"]
+
+volumes:
+  dbdata:

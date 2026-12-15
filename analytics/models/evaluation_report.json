@@ -1,0 +1,102 @@
+{
+  "model_version": "nb-tfidf-1.0",
+  "dataset": {
+    "size": 144,
+    "train": 100,
+    "test": 44,
+    "distribution": {
+      "bills": 14,
+      "education": 15,
+      "entertainment": 15,
+      "food": 15,
+      "groceries": 15,
+      "health": 15,
+      "rent": 10,
+      "shopping": 15,
+      "subscriptions": 15,
+      "transport": 15
+    },
+    "note": "بيانات بذرة مصطنعة للتجربة — يجب استبدالها بعينات حقيقية منقحة قبل التقييم النهائي"
+  },
+  "baseline_rules_macro_f1": 0.807,
+  "model_only_macro_f1": 0.371,
+  "system_macro_f1": 0.807,
+  "system_review_rate": 0.182,
+  "system_accuracy_on_answered": 1.0,
+  "review_threshold": 0.55,
+  "per_class_model_only": {
+    "bills": {
+      "precision": 0.4,
+      "recall": 0.5,
+      "f1-score": 0.4444444444444444,
+      "support": 4.0
+    },
+    "education": {
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1-score": 0.5,
+      "support": 4.0
+    },
+    "entertainment": {
+      "precision": 0.5,
+      "recall": 0.25,
+      "f1-score": 0.3333333333333333,
+      "support": 4.0
+    },
+    "food": {
+      "precision": 0.5,
+      "recall": 0.4,
+      "f1-score": 0.4444444444444444,
+      "support": 5.0
+    },
+    "groceries": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 5.0
+    },
+    "health": {
+      "precision": 0.5,
+      "recall": 0.4,
+      "f1-score": 0.4444444444444444,
+      "support": 5.0
+    },
+    "rent": {
+      "precision": 0.42857142857142855,
+      "recall": 1.0,
+      "f1-score": 0.6,
+      "support": 3.0
+    },
+    "shopping": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 4.0
+    },
+    "subscriptions": {
+      "precision": 0.42857142857142855,
+      "recall": 0.6,
+      "f1-score": 0.5,
+      "support": 5.0
+    },
+    "transport": {
+      "precision": 0.5,
+      "recall": 0.4,
+      "f1-score": 0.4444444444444444,
+      "support": 5.0
+    },
+    "accuracy": 0.38636363636363635,
+    "macro avg": {
+      "precision": 0.37571428571428567,
+      "recall": 0.40499999999999997,
+      "f1-score": 0.3711111111111111,
+      "support": 44.0
+    },
+    "weighted avg": {
+      "precision": 0.3756493506493506,
+      "recall": 0.38636363636363635,
+      "f1-score": 0.36540404040404034,
+      "support": 44.0
+    }
+  }
+}

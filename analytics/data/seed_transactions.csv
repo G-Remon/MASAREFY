@@ -1,0 +1,145 @@
+text,category
+POS purchase TALABAT EGYPT,food
+دفع لدى طلبات,food
+MCDONALDS NASR CITY,food
+مطعم ابو طارق,food
+Buffalo Burger Zayed,food
+KFC MAADI,food
+Starbucks Cairo Festival,food
+Costa Coffee Heliopolis,food
+كافيه بيلا,food
+حلواني العبد التحرير,food
+Pizza Hut Dokki,food
+Cook Door Mohandessin,food
+breadfast order,food
+عشاء مطعم فلفلة,food
+مطعم كشري التحرير,food
+Carrefour City Center Almaza,groceries
+كارفور المعادي,groceries
+Hyper One Zayed,groceries
+Spinneys Sheikh Zayed,groceries
+Kazyon Market,groceries
+سوبر ماركت الحمد,groceries
+Seoudi Market Zamalek,groceries
+اولاد رجب فيصل,groceries
+Metro Market Nasr City,groceries
+خير زمان الهرم,groceries
+Gourmet Egypt New Cairo,groceries
+Fathalla Market Alex,groceries
+بقالة الامانة,groceries
+خضار وفاكهة السوق,groceries
+Rabbit mart order,groceries
+UBER TRIP CAIRO,transport
+Careem ride,transport
+اوبر رحلة,transport
+Swvl booking,transport
+InDrive trip,transport
+محطة وطنية بنزين,transport
+Wataniya Petroleum,transport
+TotalEnergies station,transport
+Chillout Mobil,transport
+Cairo Metro card,transport
+تذكرة مترو,transport
+جراج مول العرب,transport
+Didi ride Giza,transport
+موقف سيارات وسط البلد,transport
+تموين عربية,transport
+North Cairo Electricity bill,bills
+فاتورة كهرباء جنوب القاهرة,bills
+شركة مياه الشرب,bills
+Town Gas bill,bills
+Petrotrade gas payment,bills
+WE Internet bill,bills
+TE Data monthly,bills
+Fawry bill payment Vodafone,bills
+فاتورة تليفون ارضي,bills
+Orange postpaid bill,bills
+شحن رصيد فودافون,bills
+Etisalat recharge,bills
+فاتورة غاز طبيعي,bills
+دفع فاتورة النت,bills
+Netflix.com,subscriptions
+NETFLIX Subscription,subscriptions
+Spotify P1 Egypt,subscriptions
+Shahid VIP,subscriptions
+Anghami Plus,subscriptions
+YouTube Premium,subscriptions
+APPLE.COM/BILL,subscriptions
+Google One storage,subscriptions
+OSN Plus,subscriptions
+Watch It اشتراك,subscriptions
+OpenAI ChatGPT Plus,subscriptions
+Adobe Creative Cloud,subscriptions
+Microsoft 365 Personal,subscriptions
+icloud storage,subscriptions
+اشتراك شهري تطبيق,subscriptions
+صيدلية العزبي,health
+El Ezaby Pharmacy,health
+Seif Pharmacy Maadi,health
+صيدلية رشدي,health
+معمل البرج للتحاليل,health
+Al Mokhtabar Lab,health
+Vezeeta booking,health
+عيادة دكتور اسنان,health
+مستشفى دار الفؤاد,health
+Cleopatra Hospital,health
+صيدلية الشفاء,health
+كشف دكتور باطنة,health
+روشتة ادوية,health
+Clinic payment,health
+نظارة طبية,health
+AMAZON.EG,shopping
+Noon.com order,shopping
+Jumia Egypt,shopping
+ZARA City Stars,shopping
+H&M Mall of Egypt,shopping
+LC Waikiki Faisal,shopping
+Defacto Maadi,shopping
+IKEA Cairo Festival,shopping
+B.TECH Nasr City,shopping
+Raya Shop,shopping
+2B Computer,shopping
+Shein order,shopping
+محل ملابس,shopping
+جزمة جديدة,shopping
+اكسسوارات موبايل,shopping
+VOX Cinemas Mall of Egypt,entertainment
+سينما جالاكسي,entertainment
+PlayStation Store,entertainment
+Steam purchase,entertainment
+Tazkarti tickets,entertainment
+تذكرتي ماتش,entertainment
+Gold's Gym membership,entertainment
+اشتراك جيم,entertainment
+Bowling Dream Park,entertainment
+ملاهي دريم بارك,entertainment
+خروجة مع الاصحاب,entertainment
+Escape room Cairo,entertainment
+حفلة ساقية الصاوي,entertainment
+Ticketsmarche concert,entertainment
+نادي الشمس,entertainment
+Udemy course,education
+Coursera subscription,education
+مصروفات جامعة القاهرة,education
+Cairo University fees,education
+كورس انجليزي,education
+مكتبة ديوان,education
+Diwan Bookstore,education
+سنتر دروس خصوصية,education
+كتب جامعية,education
+مذكرات وتصوير,education
+British Council course,education
+AUC tuition,education
+درس خصوصي,education
+مكتبة الشروق,education
+ادوات مكتبية,education
+ايجار الشقة,rent
+دفع الايجار الشهري,rent
+Rent payment,rent
+ايجار سكن الطلبة,rent
+تحويل للمالك ايجار,rent
+Landlord transfer,rent
+مقدم ايجار,rent
+ايجار شهر يناير,rent
+Monthly rent apartment,rent
+ايجار المحل,rent

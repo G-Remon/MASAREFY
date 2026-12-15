@@ -1,0 +1,12 @@
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.DS_Store
+.idea/
+.gradle/
+build/
+local.properties
+*.apk
