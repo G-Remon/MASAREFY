@@ -1,102 +1,114 @@
 {
-  "model_version": "nb-tfidf-1.0",
-  "dataset": {
-    "size": 144,
-    "train": 100,
-    "test": 44,
-    "distribution": {
-      "bills": 14,
-      "education": 15,
-      "entertainment": 15,
-      "food": 15,
-      "groceries": 15,
-      "health": 15,
-      "rent": 10,
-      "shopping": 15,
-      "subscriptions": 15,
-      "transport": 15
-    },
-    "note": "بيانات بذرة مصطنعة للتجربة — يجب استبدالها بعينات حقيقية منقحة قبل التقييم النهائي"
+  "model_version": "tfidf-2.0",
+  "chosen_model": "TF-IDF (char 2-4) + LinearSVC (calibrated)",
+  "cv_macro_f1_by_model": {
+    "nb": 0.502,
+    "svm": 0.514
   },
-  "baseline_rules_macro_f1": 0.807,
-  "model_only_macro_f1": 0.371,
-  "system_macro_f1": 0.807,
-  "system_review_rate": 0.182,
-  "system_accuracy_on_answered": 1.0,
   "review_threshold": 0.55,
-  "per_class_model_only": {
-    "bills": {
-      "precision": 0.4,
-      "recall": 0.5,
-      "f1-score": 0.4444444444444444,
-      "support": 4.0
-    },
-    "education": {
-      "precision": 0.5,
-      "recall": 0.5,
-      "f1-score": 0.5,
-      "support": 4.0
-    },
-    "entertainment": {
-      "precision": 0.5,
-      "recall": 0.25,
-      "f1-score": 0.3333333333333333,
-      "support": 4.0
-    },
-    "food": {
-      "precision": 0.5,
-      "recall": 0.4,
-      "f1-score": 0.4444444444444444,
-      "support": 5.0
-    },
-    "groceries": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 5.0
-    },
-    "health": {
-      "precision": 0.5,
-      "recall": 0.4,
-      "f1-score": 0.4444444444444444,
-      "support": 5.0
-    },
-    "rent": {
-      "precision": 0.42857142857142855,
-      "recall": 1.0,
-      "f1-score": 0.6,
-      "support": 3.0
-    },
-    "shopping": {
-      "precision": 0.0,
-      "recall": 0.0,
-      "f1-score": 0.0,
-      "support": 4.0
-    },
-    "subscriptions": {
-      "precision": 0.42857142857142855,
-      "recall": 0.6,
-      "f1-score": 0.5,
-      "support": 5.0
-    },
-    "transport": {
-      "precision": 0.5,
-      "recall": 0.4,
-      "f1-score": 0.4444444444444444,
-      "support": 5.0
-    },
-    "accuracy": 0.38636363636363635,
-    "macro avg": {
-      "precision": 0.37571428571428567,
-      "recall": 0.40499999999999997,
-      "f1-score": 0.3711111111111111,
-      "support": 44.0
-    },
-    "weighted avg": {
-      "precision": 0.3756493506493506,
-      "recall": 0.38636363636363635,
-      "f1-score": 0.36540404040404034,
-      "support": 44.0
+  "dataset": {
+    "train_size": 2880,
+    "seed_rows": 144,
+    "synthetic_train_rows": 2736,
+    "real_rows": 0,
+    "distribution": {
+      "bills": 278,
+      "education": 267,
+      "entertainment": 279,
+      "food": 423,
+      "groceries": 327,
+      "health": 267,
+      "rent": 118,
+      "shopping": 363,
+      "subscriptions": 255,
+      "transport": 303
     }
-  }
+  },
+  "evaluations": [
+    {
+      "test_set": "synthetic_unseen_merchants",
+      "size": 924,
+      "baseline_rules_macro_f1": 0.666,
+      "model_only_macro_f1": 0.709,
+      "system_macro_f1": 0.737,
+      "system_review_rate": 0.171,
+      "system_accuracy_on_answered": 0.877,
+      "per_class_model_only": {
+        "bills": {
+          "precision": 0.6083333333333333,
+          "recall": 0.8690476190476191,
+          "f1-score": 0.7156862745098039,
+          "support": 84.0
+        },
+        "education": {
+          "precision": 0.8450704225352113,
+          "recall": 0.7142857142857143,
+          "f1-score": 0.7741935483870968,
+          "support": 84.0
+        },
+        "entertainment": {
+          "precision": 0.6571428571428571,
+          "recall": 0.71875,
+          "f1-score": 0.6865671641791045,
+          "support": 96.0
+        },
+        "food": {
+          "precision": 0.5986394557823129,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.6308243727598566,
+          "support": 132.0
+        },
+        "groceries": {
+          "precision": 0.6808510638297872,
+          "recall": 0.8888888888888888,
+          "f1-score": 0.7710843373493976,
+          "support": 108.0
+        },
+        "health": {
+          "precision": 0.8450704225352113,
+          "recall": 0.7142857142857143,
+          "f1-score": 0.7741935483870968,
+          "support": 84.0
+        },
+        "rent": {
+          "precision": 1.0,
+          "recall": 0.9722222222222222,
+          "f1-score": 0.9859154929577465,
+          "support": 36.0
+        },
+        "shopping": {
+          "precision": 0.39344262295081966,
+          "recall": 0.4,
+          "f1-score": 0.39669421487603307,
+          "support": 120.0
+        },
+        "subscriptions": {
+          "precision": 0.8987341772151899,
+          "recall": 0.8452380952380952,
+          "f1-score": 0.8711656441717791,
+          "support": 84.0
+        },
+        "transport": {
+          "precision": 0.9393939393939394,
+          "recall": 0.3229166666666667,
+          "f1-score": 0.4806201550387597,
+          "support": 96.0
+        },
+        "accuracy": 0.6829004329004329,
+        "macro avg": {
+          "precision": 0.7466678294718663,
+          "recall": 0.7112301587301587,
+          "f1-score": 0.7086944752616675,
+          "support": 924.0
+        },
+        "weighted avg": {
+          "precision": 0.7116866581715416,
+          "recall": 0.6829004329004329,
+          "f1-score": 0.6764634730658431,
+          "support": 924.0
+        }
+      }
+    }
+  ],
+  "honesty_note": "synthetic_unseen_merchants يقيس التعميم على تجار لم يرهم النموذج، لكنه ما زال بيانات مصطنعة. الرقم المعتمد للمناقشة هو real_anonymized بعد إضافة بيانات الفريق الحقيقية."
 }

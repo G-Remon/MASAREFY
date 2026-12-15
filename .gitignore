@@ -10,3 +10,6 @@ __pycache__/
 build/
 local.properties
 *.apk
+analytics/data/real_labeled.csv
+*labeled_sms*.csv
+my_labeled.csv
