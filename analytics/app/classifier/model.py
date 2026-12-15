@@ -29,6 +29,7 @@ MODEL_PATH = ROOT / "models" / "category_model.joblib"
 REPORT_PATH = ROOT / "models" / "evaluation_report.json"
 MODEL_VERSION = "tfidf-2.0"
 REVIEW_THRESHOLD = 0.55
+MIN_SIMILARITY = 0.35  # أقل تشابه (cosine) مع أقرب مثال تدريب؛ أقل منه = نص غريب على النموذج → مراجعة
 
 
 SYNTH_PATH = ROOT / "data" / "synthetic_transactions.csv"
@@ -57,11 +58,11 @@ def make_pipeline(kind: str = "nb") -> Pipeline:
     return Pipeline([("tfidf", feats), ("clf", clf)])
 
 
-def _review_rate_and_f1(texts, y_true, pipe) -> tuple[float, float, float]:
+def _review_rate_and_f1(texts, y_true, pipe, train_matrix=None) -> tuple[float, float, float]:
     """Macro F1 للنظام الكامل (قواعد + نموذج)، ونسبة الإحالة للمراجعة، والدقة على ما تمت الإجابة عليه."""
     preds, reviewed = [], 0
     for t in texts:
-        r = predict_with(pipe, t)
+        r = predict_with(pipe, t, train_matrix)
         if r["needs_review"]:
             reviewed += 1
             preds.append("__review__")
@@ -72,10 +73,10 @@ def _review_rate_and_f1(texts, y_true, pipe) -> tuple[float, float, float]:
     return f1_score(y_true, preds, average="macro", zero_division=0), reviewed / len(texts), acc_answered
 
 
-def _evaluate(name, X_te, y_te, pipe) -> dict:
+def _evaluate(name, X_te, y_te, pipe, train_matrix=None) -> dict:
     rules_only = [(match_rule(t) or ("__review__", ""))[0] for t in X_te]
     model_only = pipe.predict(X_te)
-    f1_sys, review_rate, acc = _review_rate_and_f1(X_te, y_te, pipe)
+    f1_sys, review_rate, acc = _review_rate_and_f1(X_te, y_te, pipe, train_matrix)
     return {
         "test_set": name, "size": len(X_te),
         "baseline_rules_macro_f1": round(f1_score(y_te, rules_only, average="macro", zero_division=0), 3),
@@ -104,22 +105,24 @@ def train_and_evaluate() -> dict:
         candidates[kind] = round(float(np.mean(scores)), 3)
     best = max(candidates, key=candidates.get)
     pipe = make_pipeline(best).fit(X, y)
+    train_matrix = pipe.named_steps["tfidf"].transform(X)
 
     evaluations = []
     synth_test = [r for r in synth if r.get("split") == "test"]
     if synth_test:
         evaluations.append(_evaluate("synthetic_unseen_merchants", [normalize(r["text"]) for r in synth_test],
-                                     [r["category"] for r in synth_test], pipe))
+                                     [r["category"] for r in synth_test], pipe, train_matrix))
     real_test = [r for r in real if r.get("split") == "test"]
     if real_test:
         evaluations.append(_evaluate("real_anonymized", [normalize(r["text"]) for r in real_test],
-                                     [r["category"] for r in real_test], pipe))
+                                     [r["category"] for r in real_test], pipe, train_matrix))
 
     report = {
         "model_version": MODEL_VERSION,
         "chosen_model": {"nb": "TF-IDF (char 2-4) + ComplementNB", "svm": "TF-IDF (char 2-4) + LinearSVC (calibrated)"}[best],
         "cv_macro_f1_by_model": candidates,
         "review_threshold": REVIEW_THRESHOLD,
+        "min_similarity": MIN_SIMILARITY,
         "dataset": {"train_size": len(X), "seed_rows": len(seed), "synthetic_train_rows": len(X) - len(seed) - len(real),
                     "real_rows": len(real), "distribution": {c: y.count(c) for c in sorted(set(y))}},
         "evaluations": evaluations,
@@ -127,12 +130,12 @@ def train_and_evaluate() -> dict:
                          "الرقم المعتمد للمناقشة هو real_anonymized بعد إضافة بيانات الفريق الحقيقية."),
     }
     MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
-    joblib.dump(pipe, MODEL_PATH)
+    joblib.dump({"pipe": pipe, "train_matrix": pipe.named_steps["tfidf"].transform(X)}, MODEL_PATH)
     REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     return report
 
 
-def predict_with(pipe: Pipeline | None, text: str) -> dict:
+def predict_with(pipe: Pipeline | None, text: str, train_matrix=None) -> dict:
     norm = normalize(text)
     if len(norm) < 3:
         return {"category_code": None, "confidence": None, "source": "none",
@@ -144,28 +147,38 @@ def predict_with(pipe: Pipeline | None, text: str) -> dict:
     if pipe is None:
         return {"category_code": None, "confidence": None, "source": "none",
                 "needs_review": True, "reason": "model_unavailable", "model_version": MODEL_VERSION}
+    similarity = None
+    if train_matrix is not None:
+        vec = pipe.named_steps["tfidf"].transform([norm])
+        similarity = float((train_matrix @ vec.T).max()) if vec.nnz else 0.0
     proba = pipe.predict_proba([norm])[0]
     i = int(np.argmax(proba))
     conf = float(proba[i])
     code = str(pipe.classes_[i])
-    needs = conf < REVIEW_THRESHOLD
+    unfamiliar = similarity is not None and similarity < MIN_SIMILARITY
+    needs = conf < REVIEW_THRESHOLD or unfamiliar
+    reason = "unfamiliar_text" if unfamiliar else ("low_confidence" if needs else "model_prediction")
     return {"category_code": None if needs else code, "suggested_code": code,
-            "confidence": round(conf, 3), "source": "model", "needs_review": needs,
-            "reason": "low_confidence" if needs else "model_prediction", "model_version": MODEL_VERSION}
+            "confidence": round(conf, 3), "similarity": None if similarity is None else round(similarity, 3),
+            "source": "model", "needs_review": needs, "reason": reason, "model_version": MODEL_VERSION}
 
 
 @dataclass
 class Classifier:
     pipe: Pipeline | None = None
+    train_matrix: object = None
 
     @classmethod
     def load(cls) -> "Classifier":
-        if MODEL_PATH.exists():
-            return cls(joblib.load(MODEL_PATH))
-        return cls(None)
+        if not MODEL_PATH.exists():
+            return cls(None)
+        obj = joblib.load(MODEL_PATH)
+        if isinstance(obj, dict):
+            return cls(obj["pipe"], obj.get("train_matrix"))
+        return cls(obj)
 
     def predict(self, text: str) -> dict:
-        return predict_with(self.pipe, text)
+        return predict_with(self.pipe, text, self.train_matrix)
 
 
 if __name__ == "__main__":

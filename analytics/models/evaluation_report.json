@@ -6,6 +6,7 @@
     "svm": 0.514
   },
   "review_threshold": 0.55,
+  "min_similarity": 0.35,
   "dataset": {
     "train_size": 2880,
     "seed_rows": 144,
@@ -30,9 +31,9 @@
       "size": 924,
       "baseline_rules_macro_f1": 0.666,
       "model_only_macro_f1": 0.709,
-      "system_macro_f1": 0.737,
-      "system_review_rate": 0.171,
-      "system_accuracy_on_answered": 0.877,
+      "system_macro_f1": 0.731,
+      "system_review_rate": 0.189,
+      "system_accuracy_on_answered": 0.88,
       "per_class_model_only": {
         "bills": {
           "precision": 0.6083333333333333,
