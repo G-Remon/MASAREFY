@@ -13,12 +13,43 @@
 | `docs/` | الكل | — | قرارات التصميم + عقد الـ API |
 | `brand/` | الكل | SVG + tokens.json | اللوجو والألوان والخطوط |
 
-## التشغيل السريع (Docker)
+## التشغيل لأول مرة (أسهل طريقة)
 
+**محتاج على جهازك:** [Git](https://git-scm.com) و [Docker Desktop](https://www.docker.com/products/docker-desktop/). ولتطبيق الموبايل: [Android Studio](https://developer.android.com/studio).
+
+### 1. السيرفر (قاعدة البيانات + الباك إند + خدمة التحليل)
 ```bash
+git clone https://github.com/G-Remon/MASAREFY.git
+cd MASAREFY
 docker compose up --build
-# الباك إند:  http://localhost:4000/api/health
 ```
+- أول مرة بتاخد كام دقيقة علشان تنزل كل حاجة.
+- لما يظهر `Masarefy API on :4000` يبقى السيرفر شغال. افتح http://localhost:4000/api/health ولازم تلاقي `{"status":"ok"}`.
+- الجداول بتتعمل لوحدها، ومش محتاج تعمل أي حاجة في قاعدة البيانات.
+- للإيقاف اضغط `Ctrl+C`. ولو عايز تمسح كل البيانات وتبدأ من الأول: `docker compose down -v`.
+
+> لو ظهر خطأ إن المنفذ `5432` أو `4000` مستخدم، يبقى عندك PostgreSQL أو برنامج تاني شغال عليه. اقفله، أو غيّر الرقم الأول في `ports` جوه `docker-compose.yml`.
+
+### 2. تطبيق الموبايل
+**الطريقة الأولى: تثبيت مباشر**
+- افتح فولدر `mobile/` في Android Studio، واستنى الـ Gradle Sync يخلص.
+- شغّل التطبيق على المحاكي أو على موبايل متوصل بالكابل.
+
+**الطريقة التانية: APK من غير Android Studio**
+```bash
+cd mobile
+./gradlew assembleDebug        # على Windows: gradlew.bat assembleDebug
+```
+الملف بيطلع في `mobile/app/build/outputs/apk/debug/app-debug.apk`، انقله للموبايل وثبّته.
+
+**توصيل التطبيق بالسيرفر:**
+- **المحاكي:** بيوصل تلقائي.
+- **موبايل حقيقي:** لازم يكون على نفس الواي فاي بتاع اللابتوب. في شاشة الدخول اضغط **"إعدادات السيرفر"** واكتب IP اللابتوب ومعاه `:4000`، مثلًا `192.168.1.5:4000`.
+  - تعرف الـ IP على Windows بالأمر `ipconfig`، وعلى Mac أو Linux بالأمر `ifconfig`.
+  - لو ما وصلش، اسمح لـ Docker في الـ Firewall بتاع Windows.
+
+### 3. جرّب
+اعمل حساب جديد من التطبيق، وحدد المرتب وميعاده، وسجّل كام مصروف. الشاشة الرئيسية هتوريك المتاح للصرف.
 
 ## التشغيل بدون Docker (للتطوير)
 
@@ -42,7 +73,7 @@ npm run dev                           # http://localhost:4000
 ## الاختبارات
 
 ```bash
-cd analytics && python -m pytest -q   # 23 اختبار للحسابات والعقد
+cd analytics && python -m pytest -q   # 27 اختبار للحسابات والعقد وأداة التنقيح
 cd backend && npm test                # 16 اختبار قبول كامل (يحتاج PostgreSQL: TEST_DATABASE_URL)
 ```
 
